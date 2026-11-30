@@ -145,7 +145,15 @@ def main():
     env = Environment(loader=FileSystemLoader([os.path.join(HERE, 'templates'), os.path.join(HERE, 'content')]),
                       autoescape=select_autoescape(['html']))
     css = open(os.path.join(HERE, 'assets', 'site.css'), 'rb').read()
-    env.globals.update(rel=rel, abs=abs_, css_version=hashlib.md5(css).hexdigest()[:8], email=CFG['email'],
+    icon_bits = b''.join([
+        open(os.path.join(HERE, 'assets', 'img', f), 'rb').read()
+        for f in ('fridge-pick-192.webp', 'fridge-pick-512.jpg',
+                  'jewelers-handbook-192.webp', 'jewelers-handbook-512.jpg',
+                  'lightwhirl-192.webp', 'lightwhirl-512.png',
+                  'og-en.jpg')
+    ])
+    env.globals.update(rel=rel, abs=abs_, css_version=hashlib.md5(css).hexdigest()[:8],
+                       icon_version=hashlib.md5(icon_bits).hexdigest()[:8], email=CFG['email'],
                        mailto=mailto, base_url=BASE_URL)
 
     if os.path.exists(OUT):

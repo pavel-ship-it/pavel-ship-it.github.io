@@ -12,7 +12,7 @@
 {% macro app_card(a, t, labels) -%}
 <li class="app" id="{{ a.id }}">
   <div class="app-head">
-    <img src="{{ rel('/assets/img/' ~ a.icon ~ '-192.webp') }}" width="72" height="72" alt="" loading="lazy">
+    <img src="{{ rel('/assets/img/' ~ a.icon ~ '-192.webp') }}?v={{ icon_version }}" width="72" height="72" alt="" loading="lazy">
     <div><h3><a href="{{ a.url }}">{{ a.name_l }}</a></h3><p class="platforms">{{ a.platforms_l }}</p></div>
   </div>
   <p>{{ a.blurb }}</p>

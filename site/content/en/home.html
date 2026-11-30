@@ -10,7 +10,7 @@
       <a class="btn" href="{{ rel('/support') }}">Get support</a>
     </div>
   </div>
-  <div class="hero-icons" aria-hidden="true">{% for a in apps %}<a href="{{ a.url }}" tabindex="-1"><img src="{{ rel('/assets/img/' ~ a.icon ~ ('-512.png' if a.external else '-512.jpg')) }}" width="168" height="168" alt=""></a>{% endfor %}</div>
+  <div class="hero-icons" aria-hidden="true">{% for a in apps %}<a href="{{ a.url }}" tabindex="-1"><img src="{{ rel('/assets/img/' ~ a.icon ~ ('-512.png' if a.external else '-512.jpg')) }}?v={{ icon_version }}" width="168" height="168" alt=""></a>{% endfor %}</div>
   </div>
 </section>
 
@@ -27,6 +27,6 @@
   <div class="contact" aria-labelledby="help-h">
     <h2 id="help-h">Need help with an app?</h2>
     <p>There is one support channel for all my apps. Write to <a class="mailto" href="mailto:{{ email }}">{{ email }}</a> or open the <a href="{{ rel('/support') }}">support page</a>. I reply to every message as soon as I can.</p>
-    <p class="mail-btns">{% for a in apps %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ a.mailto }}"><img src="{{ rel('/assets/img/' ~ a.icon ~ '-192.webp') }}" alt="" width="24" height="24"> Email about {{ a.short_l }}</a>{% endfor %}</p>
+    <p class="mail-btns">{% for a in apps %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ a.mailto }}"><img src="{{ rel('/assets/img/' ~ a.icon ~ '-192.webp') }}?v={{ icon_version }}" alt="" width="24" height="24"> Email about {{ a.short_l }}</a>{% endfor %}</p>
   </div>
 </section>
